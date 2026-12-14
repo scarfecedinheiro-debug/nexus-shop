@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS SHOP</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101010;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#080808;
+ padding:22px;
+ text-align:center;
+ border-bottom:1px solid #c9a44c;
+}
+h1{color:#d4af37;margin:0}
+header p{color:#aaa}
+nav{
+ display:flex;
+ justify-content:space-around;
+ padding:15px;
+ background:#191919;
+}
+nav a{color:#d4af37;text-decoration:none}
+.banner{
+ padding:45px 20px;
+ text-align:center;
+ background:linear-gradient(135deg,#242424,#080808);
+}
+.banner h2{color:#d4af37;font-size:30px}
+button{
+ background:#d4af37;
+ border:0;
+ padding:12px 20px;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
+}
+main{padding:20px}
+h2{color:#d4af37}
+.products{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+}
+.product{
+ background:#202020;
+ padding:12px;
+ border-radius:12px;
+ text-align:center;
+}
+.product .photo{
+ height:110px;
+ background:#303030;
+ display:grid;
+ place-items:center;
+ font-size:45px;
+ border-radius:8px;
+}
+.price{color:#d4af37;font-weight:bold}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#aaa;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>NEXUS SHOP</h1>
+<p>Sua loja. Seu estilo.</p>
+</header>
+<nav>
+<a href="#">Início</a>
+<a href="#produtos">Produtos</a>
+<a href="#contato">Contato</a>
+</nav>
+<section class="banner">
+<h2>ESTILO E QUALIDADE</h2>
+<p>Descubra nossa coleção de roupas e acessórios.</p>
+<button onclick="document.getElementById('produtos').scrollIntoView()">Comprar agora</button>
+</section>
+<main id="produtos">
+<h2>Nossos produtos</h2>
+<div class="products">
+<div class="product">
+<div class="photo">👕</div>
+<h3>Camiseta</h3>
+<p class="price">R$ 49,90</p>
+<button onclick="alert('Entre em contato para comprar!')">Comprar</button>
+</div>
+<div class="product">
+<div class="photo">👟</div>
+<h3>Tênis</h3>
+<p class="price">R$ 129,90</p>
+<button onclick="alert('Entre em contato para comprar!')">Comprar</button>
+</div>
+<div class="product">
+<div class="photo">🧢</div>
+<h3>Boné</h3>
+<p class="price">R$ 39,90</p>
+<button onclick="alert('Entre em contato para comprar!')">Comprar</button>
+</div>
+<div class="product">
+<div class="photo">🎒</div>
+<h3>Mochila</h3>
+<p class="price">R$ 89,90</p>
+<button onclick="alert('Entre em contato para comprar!')">Comprar</button>
+</div>
+</div>
+</main>
+<footer id="contato">
+<p>© 2026 NEXUS SHOP</p>
+<p>Todos os direitos reservados.</p>
+</footer>
+</body>
+  </html>
+  
