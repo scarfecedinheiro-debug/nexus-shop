@@ -7,118 +7,122 @@
 <title>NEXUS SHOP</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#101010;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- background:#080808;
- padding:22px;
- text-align:center;
- border-bottom:1px solid #c9a44c;
-}
-h1{color:#d4af37;margin:0}
-header p{color:#aaa}
-nav{
- display:flex;
- justify-content:space-around;
- padding:15px;
- background:#191919;
-}
-nav a{color:#d4af37;text-decoration:none}
-.banner{
- padding:45px 20px;
- text-align:center;
- background:linear-gradient(135deg,#242424,#080808);
-}
-.banner h2{color:#d4af37;font-size:30px}
-button{
- background:#d4af37;
- border:0;
- padding:12px 20px;
- border-radius:8px;
- font-weight:bold;
- cursor:pointer;
-}
-main{padding:20px}
-h2{color:#d4af37}
-.products{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:15px;
-}
-.product{
- background:#202020;
- padding:12px;
- border-radius:12px;
- text-align:center;
-}
-.product .photo{
- height:110px;
- background:#303030;
- display:grid;
- place-items:center;
- font-size:45px;
- border-radius:8px;
-}
-.price{color:#d4af37;font-weight:bold}
-footer{
- text-align:center;
- padding:25px;
- color:#aaa;
-}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{background:#050505;padding:22px;text-align:center;border-bottom:2px solid #d4af37}
+header h1{color:#d4af37;margin:0;font-size:30px}
+header p{color:#ccc;margin-bottom:0}
+.hero{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#171717,#29200c)}
+.hero h2{color:#e5c45b;font-size:27px}
+.hero p{color:#ddd}
+button{background:#d4af37;color:#111;border:0;padding:12px 17px;border-radius:7px;font-weight:bold;cursor:pointer}
+h2.section{text-align:center;color:#d4af37;margin-top:30px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:15px;max-width:900px;margin:auto}
+.product{background:#1d1d1d;border:1px solid #55451b;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:15px}
+.product img{width:100%;height:165px;object-fit:cover;background:#333}
+.product h3{margin:10px 4px 5px}
+.price{color:#e5c45b;font-size:19px;font-weight:bold;margin:8px}
+.product button{margin-top:5px}
+.cart{max-width:900px;margin:20px auto;padding:18px;background:#1d1d1d;border-radius:10px}
+.cart h2{color:#d4af37}
+.cart p{color:#ddd}
+footer{text-align:center;padding:25px;color:#aaa;border-top:1px solid #55451b;margin-top:30px}
+@media(min-width:650px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.product img{height:220px}}
 </style>
 </head>
 <body>
+
 <header>
 <h1>NEXUS SHOP</h1>
-<p>Sua loja. Seu estilo.</p>
+<p>Seu estilo começa aqui.</p>
 </header>
-<nav>
-<a href="#">Início</a>
-<a href="#produtos">Produtos</a>
-<a href="#contato">Contato</a>
-</nav>
-<section class="banner">
+
+<section class="hero">
 <h2>ESTILO E QUALIDADE</h2>
-<p>Descubra nossa coleção de roupas e acessórios.</p>
-<button onclick="document.getElementById('produtos').scrollIntoView()">Comprar agora</button>
+<p>Encontre os produtos que combinam com você!</p>
+<button onclick="document.getElementById('produtos').scrollIntoView()">VER PRODUTOS</button>
 </section>
-<main id="produtos">
-<h2>Nossos produtos</h2>
-<div class="products">
-<div class="product">
-<div class="photo">👕</div>
-<h3>Camiseta</h3>
-<p class="price">R$ 49,90</p>
-<button onclick="alert('Entre em contato para comprar!')">Comprar</button>
-</div>
-<div class="product">
-<div class="photo">👟</div>
-<h3>Tênis</h3>
-<p class="price">R$ 129,90</p>
-<button onclick="alert('Entre em contato para comprar!')">Comprar</button>
-</div>
-<div class="product">
-<div class="photo">🧢</div>
-<h3>Boné</h3>
-<p class="price">R$ 39,90</p>
-<button onclick="alert('Entre em contato para comprar!')">Comprar</button>
-</div>
-<div class="product">
-<div class="photo">🎒</div>
-<h3>Mochila</h3>
-<p class="price">R$ 89,90</p>
-<button onclick="alert('Entre em contato para comprar!')">Comprar</button>
-</div>
-</div>
-</main>
-<footer id="contato">
+
+<h2 class="section" id="produtos">NOSSOS PRODUTOS</h2>
+
+<div class="products" id="lista"></div>
+
+<section class="cart">
+<h2>🛒 Meu carrinho</h2>
+<div id="itens">Seu carrinho está vazio.</div>
+<p id="total">Total: R$ 0,00</p>
+<button onclick="finalizar()">FINALIZAR PELO WHATSAPP</button>
+</section>
+
+<footer>
 <p>© 2026 NEXUS SHOP</p>
-<p>Todos os direitos reservados.</p>
+<p>Obrigado pela preferência!</p>
 </footer>
+
+<script>
+const WHATSAPP = "558796301475";
+
+const produtos = [
+{name:"Camiseta Preta",preco:49.90,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
+{name:"Calça Jeans",preco:89.90,img:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=600"},
+{name:"Tênis Casual",preco:129.90,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
+{name:"Boné Estiloso",preco:39.90,img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600"},
+{name:"Moletom",preco:99.90,img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600"},
+{name:"Jaqueta",preco:149.90,img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600"}
+];
+
+let carrinho=[];
+
+function dinheiro(valor){
+return valor.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+}
+
+function mostrarProdutos(){
+document.getElementById("lista").innerHTML=produtos.map((p,i)=>`
+<div class="product">
+<img src="${p.img}" alt="${p.name}" loading="lazy">
+<h3>${p.name}</h3>
+<div class="price">${dinheiro(p.preco)}</div>
+<button onclick="adicionar(${i})">ADICIONAR AO CARRINHO</button>
+</div>`).join("");
+}
+
+function adicionar(i){
+carrinho.push(produtos[i]);
+atualizarCarrinho();
+}
+
+function atualizarCarrinho(){
+const itens=document.getElementById("itens");
+if(carrinho.length===0){
+itens.textContent="Seu carrinho está vazio.";
+}else{
+itens.innerHTML=carrinho.map((p,i)=>`
+<p>${p.name} — ${dinheiro(p.preco)}
+<button onclick="remover(${i})">X</button></p>`).join("");
+}
+const total=carrinho.reduce((s,p)=>s+p.preco,0);
+document.getElementById("total").textContent="Total: "+dinheiro(total);
+}
+
+function remover(i){
+carrinho.splice(i,1);
+atualizarCarrinho();
+}
+
+function finalizar(){
+if(carrinho.length===0){
+alert("Adicione algum produto primeiro!");
+return;
+}
+const total=carrinho.reduce((s,p)=>s+p.preco,0);
+const lista=carrinho.map(p=>p.name+" - "+dinheiro(p.preco)).join("\n");
+const mensagem="Olá! Quero fazer um pedido na NEXUS SHOP:\n\n"+lista+"\n\nTotal: "+dinheiro(total);
+window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(mensagem),"_blank");
+}
+
+mostrarProdutos();
+</script>
 </body>
-  </html>
+</html>
+
   
